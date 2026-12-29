@@ -159,24 +159,29 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
+doc_events = {
+	"Salary Slip": {
+		"validate": "punchcore.overrides.payroll.inject_overtime_pay",
+		"on_submit": "punchcore.overrides.payroll.mark_exceptions_processed",
+		"on_cancel": "punchcore.overrides.payroll.release_processed_exceptions",
+	}
 # 	"*": {
 # 		"on_update": "method",
 # 		"on_cancel": "method",
 # 		"on_trash": "method"
 # 	}
-# }
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"punchcore.tasks.all"
 # 	],
-# 	"daily": [
-# 		"punchcore.tasks.daily"
-# 	],
+	"daily": [
+		"punchcore.tasks.attendance.run_daily_exception_scan",
+	],
 # 	"hourly": [
 # 		"punchcore.tasks.hourly"
 # 	],
@@ -186,7 +191,7 @@ app_license = "mit"
 # 	"monthly": [
 # 		"punchcore.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
